@@ -1,6 +1,6 @@
 # ProosaXY: a community assembly guide
 
-**Standard MK3/S CoreXY conversion | Illustrated build sequence | Community draft for maintainer review**
+**Standard MK3/S CoreXY conversion | Illustrated build sequence | Community draft V2 for maintainer review**
 
 This guide complements the [ProosaXY project README](../README.md). It turns the public CAD, fabrication drawings, parts list and assembly notes into a practical sequence for builders. The reference configuration is the standard-size **8 mm smooth-rod, triple-Z, single V6** machine; alternatives are explicitly separated. It is not a new hardware revision, a universal electrical schematic, or an official approval to build or operate the printer.
 
@@ -8,7 +8,7 @@ This guide complements the [ProosaXY project README](../README.md). It turns the
 
 *Figure 1. Standard-size assembly. Printed parts are highlighted; panels are omitted to expose the structure. The actual machine may differ by revision.*
 
-> **Safety and scope.** This guide is a documentation contribution reviewed against the repository geometry and source material. It is not independently validated by a complete physical build. Read the upstream [irreversibility warning](../README.md#3-warning---read-this) first. The conversion involves drilling original metal components and shortening shafts and leadscrews. Such changes cannot simply be reversed. If an instruction, drawing, kit or physical part disagrees, stop and resolve the difference against the specific revision before machining, powering, heating or moving the machine.
+> **Safety and scope.** This guide is a documentation contribution cross-checked by the contributor against the repository geometry and source material. It is not independently validated by a complete physical build. Read the upstream [irreversibility warning](../README.md#3-warning---read-this) first. The conversion involves drilling original metal components and shortening shafts and leadscrews. Such changes cannot simply be reversed. If an instruction, drawing, kit or physical part disagrees, stop and resolve the difference against the specific revision before machining, powering, heating or moving the machine.
 
 ## Contents
 
@@ -18,7 +18,7 @@ This guide complements the [ProosaXY project README](../README.md). It turns the
 4. [Frame assembly: 13 illustrated stages](#frame-assembly)
 5. [Build the Z system and moving bed](#z-system-and-moving-bed)
 6. [Build the XY gantry](#xy-gantry)
-7. [Stock V6 toolhead and filament path](#toolhead-and-filament-path)
+7. [Default V6-compatible toolhead and filament path](#toolhead-and-filament-path)
 8. [Belts and mechanical alignment](#belts-and-mechanical-alignment)
 9. [Electronics and cable management](#electronics-and-cable-management)
 10. [Commissioning gates](#commissioning-gates)
@@ -32,20 +32,21 @@ This guide complements the [ProosaXY project README](../README.md). It turns the
 
 The ProosaXY conversion reuses parts of the Original Prusa MK3/S family to create a compact CoreXY structure. The two rear motors drive two independent belt loops. Both motors participate in XY positioning. The bed moves along Z on the vertical shafts. A third Z support is included in the later standard assembly. Select the architecture, then order matched parts rather than collecting every STL in the repository.
 
-| Decision | Standard reference in this guide | Other documented choices |
+| Decision | Standard reference in this guide | Upstream alternatives (see section 11) |
 |---|---|---|
 | Machine size | Standard full-size ProosaXY | ProosaXY Mini has its own dimensions, CAD and documentation. Do not mix shaft lengths. |
-| XY guidance | 8 mm shafts and LM8UU bearings | MGN9H X-axis or carrier upgrade, HS/other variants: separate assembly and travel checks. |
+| XY guidance | 8 mm shafts and LM8UU bearings | MGN9H X-axis or carrier upgrade, HS variant using 10 mm bearings (as described by the front-tensioner mod) and other variants: separate fit and travel checks. |
 | Z system | Three lead screws/supports, three guide shafts | Dual Z is optional; synchronized and independently driven triple Z require different control arrangements. |
 | Toolhead | V6-style single hotend, Sherpa Mini | Dragon or Voron-style Volcano mount; Bambu-style carrier is a separate modification. |
 | Belt tension | Standard toolhead belt holders/tensioners | Front belt tensioners change the hardware and clearances. |
 | Idlers | Matching F623RS bearing-stack configuration | Toothed-idler carrier variants have different pockets, offsets and fasteners. |
-| Electronics | Board and firmware selected by builder, adequate drivers and documented ratings | Stock-board reuse or newer controller; independently controlled three Z motors require a driver per motor. |
-| Cooling/display | Appropriate rated hotend and part fans; stock display if retained | AUX fan, mini12864 display, enclosure accessories or other approved mounts. |
+| Electronics | Upstream SKR Pro Klipper sample; confirm your own controller and ratings | Donor board reuse or another controller; independent triple Z requires a driver per motor. |
+| Cooling/display | Appropriate rated hotend and part fans; donor display if retained | AUX fan, mini12864 display, enclosure accessories or other upstream-provided mounts. |
+| Panels | Semi-enclosure is the upstream default; plan the panels. | Fit panels after cold motion checks so wiring and clearance stay visible. Full top-hat enclosure is not the default. |
 
 Record the exact download date or commit, toolhead variant, bearing type, Z arrangement, electrical board model/revision and hotend/sensor part numbers. Keep the STL set, BOM, CAD and configuration together. Do not use photographs from a different revision as machining templates.
 
-**Evidence vocabulary used below:** **documented** = the repository explicitly states it; **CAD-observed** = counted/measured from the reference assembly; **confirm** = variant-specific or physically unverified. Unresolved discrepancies are intentionally not disguised as fixed specifications.
+**Terminology and evidence:** Default means upstream ProosaXY standard configuration; donor means a part reused from the original MK3/S. Documented means stated by upstream; CAD-observed means counted or measured in the inspected assembly; confirm marks a variant-specific or physically unverified item. Unless a source is linked, verify numerical observations in your selected revision. File metadata dates identify inspected CAD, not release tags.
 
 ### Orientation and terminology
 
@@ -63,7 +64,7 @@ Stand at the side carrying the original Prusa front plate and display. That is *
 - A flat reference surface, machinist's square, calipers or rule, tape measure, straightedge and marker.
 - Metric hex keys (including the keys for M3 and M5 fasteners), small spanners, tweezers and suitable fastener drivers; select the tool by screw-head type.
 - Clamps, a drill guide or drill press and correctly sized drill bits for the verified drawing, deburring tools, cutting fluid when appropriate, eye protection and swarf collection.
-- For required cutting: an appropriate tool for hardened rods and leadscrews, a fixture that protects the bearing surface and motor, a means to chamfer the finished end and protective equipment. If not equipped for the task or inexperienced, have a workshop perform the machining.
+- For required cutting: an appropriate tool for hardened rods and leadscrews, a fixture that protects the bearing surface and motor, a means to chamfer the finished end and protective equipment. If you lack suitable equipment or experience, have a machine shop perform the cutting and drilling.
 - Heat-set-insert iron with a suitable tip, belt-position jig, bearing-stack holder, Z mount aligner and POM nut fitting tool.
 - Continuity/voltage meter, rated crimp tools and terminals, insulation, cable sleeves and strain relief for the chosen controller and PSU. Work on disconnected equipment; mains wiring requires a qualified person.
 
@@ -71,9 +72,9 @@ Do not reuse cracked printed parts, pitted rods, binding bearings, damaged heate
 
 ### 2.2 Procurement references and revision-specific counts
 
-Start from the [current BOM entry point](BOM/readme.md) and its linked spreadsheet. The [older frame BOM](BOM/bom-frame.md) and [historical BOM](BOM/readme-backup.md) are useful cross-checks, not independent shopping lists to add together.
+Start from the [current BOM entry point](BOM/readme.md) and its linked spreadsheet. The [frame BOM](BOM/bom-frame.md) and [historical BOM](BOM/readme-backup.md) are useful cross-checks, not independent shopping lists to add together.
 
-The 2025 main FreeCAD assembly (its document metadata records February 1, 2025) and the 2024 bed assembly show two 240 mm and two 225 mm 1515 members. The dated 2023 extrusion drawing and historical frame BOM specify three H members. The table reports the observed later geometry separately from the older list.
+**Unresolved revision discrepancy.** The inspected MAIN.FCStd (metadata modified 2025-02-01) and bed-assembly.FCStd (modified 2024-02-08) show 2 × H (240 mm) and 2 × I (225 mm) in the modeled bed rectangle, with four end-face joints and no visible modeled 1515 brackets. The [extrusion drawing](frame/frame-extrusion-drawing.pdf) (title block 2023-06-03) and [frame BOM](BOM/bom-frame.md) explicitly list 3 × H and 2 × I; the BOM also lists six 1515 brackets. These are differing source observations, not evidence that one version supersedes the other. Check hidden or suppressed CAD items and your own revision before ordering; do not mix them.
 
 | ID | Profile | Length (mm) | Reference assembly count | Location |
 |---|---|---:|---:|---|
@@ -84,18 +85,18 @@ The 2025 main FreeCAD assembly (its document metadata records February 1, 2025) 
 | E | 2020 | 350 | 2 | Side mid-level rails |
 | F | 2020 | 340 | 2 | Front outer uprights |
 | G | 2020 | 320 | 2 | Inner rear uprights |
-| H | 1515 | 240 | 2 observed; 3 in older drawing | Moving bed subframe |
+| H | 1515 | 240 | 2 modeled; 3 in drawing and frame BOM (unresolved) | Bed subframe; third H position not identified |
 | I | 1515 | 225 | 2 | Moving bed subframe |
 
-A–G total 17 lengths of 2020. The later four-member bed rectangle is a CAD observation, not a maintainer-confirmed correction to all revisions. The main frame contains 14 modeled 2020 corner brackets: four at the front bottom, four at the rear bottom, two beneath the side rails E, two beneath the inner crossmember D, and two beneath the front upper D. The historical frame BOM lists six 1515 brackets; other lists may show four, whereas the later modeled bed frame uses four end-face joints and has no modeled 1515 corner brackets. Confirm the selected bed construction before purchasing extra brackets or substituting fasteners.
+A–G total 17 lengths of 2020. The inspected four-member bed rectangle is a CAD observation, not a maintainer-confirmed correction to all revisions. The main frame contains 14 modeled 2020 corner brackets: four at the front bottom, four at the rear bottom, two beneath the side rails E, two beneath the inner crossmember D, and two beneath the front upper D. The linked frame BOM lists six 1515 brackets, whereas the inspected modeled bed rectangle uses four end-face joints without visible modeled 1515 corner brackets. Confirm the selected bed construction before purchasing extra brackets or substituting fasteners.
 
 For reference, the frame CAD yields 26 M5×16 blind-connection bolts, 28 M5×10 bolts for the 14 brackets, and ten M5×12 mounting bolts at the front plate (verify bolt head clearance against your front plate). These counts exclude the feet, motion system, DIN rails and optional accessories. Keep the BOM totals and actual bolt lengths distinct. Do not take an isolated subtotal as a full-machine count.
 
-The BOM also distinguishes six-millimetre GT2 belt, two 20-tooth drive pulleys, flanged bearing stacks, MR115 shaft support bearings, the Sherpa Mini hardware, heat inserts, POM lead nuts (check lead and flange compatibility), guide rods, linear bearings, a third Z motor, 35 mm DIN rails and optional electronics/fans. Confirm the count of bearings and idlers for the chosen carrier version; for the documented F623RS layout with 18 double-bearing stacks, 36 bearings are required. Historical BOM and alternative idler arrangements differ. Count stacks at each modeled position before ordering.
+The BOM also distinguishes six-millimetre GT2 belt, two 20-tooth drive pulleys, flanged bearing stacks, MR115 shaft support bearings, the Sherpa Mini hardware, heat inserts, POM lead nuts (check lead and flange compatibility), guide rods, linear bearings, a third Z motor, 35 mm DIN rails and optional electronics/fans. Confirm the count of bearings and idlers for the chosen carrier version; the [historical BOM](BOM/readme-backup.md) lists 30 F623RS bearings; this is not an established count for every CAD or idler variant. Count stacks at each modeled position before ordering.
 
 ### 2.3 Reused hardware
 
-A standard conversion can reuse the original front plate, suitable 8 mm rods and LM8UU bearings, MK52-style heated bed and original metal bed carrier, appropriate motor/lead-screw assemblies, hotend components, fans, P.I.N.D.A./SuperPINDA probe if compatible, display, filament sensing hardware and power supply as appropriate. Compatibility is not guaranteed solely because a part came from an MK3 family printer. Verify its revision, condition and electrical ratings.
+A standard conversion can reuse the original front plate, suitable 8 mm rods and LM8UU bearings, MK52-style heated bed and original metal bed carrier, appropriate motor/lead-screw assemblies, hotend components, fans, P.I.N.D.A./SuperPINDA probe if compatible, display, filament sensing hardware and power supply as appropriate. Compatibility is not guaranteed solely because a part came from an MK3 family printer. Verify its revision, condition and electrical ratings. Count the installed drive pulley teeth: the belt travel per revolution is tooth count × belt pitch (for example, 20 teeth × 2 mm = 40 mm, versus 16 teeth × 2 mm = 32 mm). Confirm this in the selected firmware, rather than copying a donor configuration.
 
 ### 2.4 Print orientation and calibration
 
@@ -119,20 +120,21 @@ File stems here identify families; use the matching filenames in the [STL tree](
 | Y guides | rod mounts, rod caps and mirrored caps, long/short spacers | 4 mounts; 2 of each cap flavor; 4 spacers of each type as CAD/BOM require |
 | X carrier | carrier body, top/bottom bearing caps, cable mount, probe mounter | 1 each |
 | Standard belts | belt holders and tensioner caps | 2 each, unless replaced by matching mod |
-| Stock hotend | V6 front/back mount; common hotend bottom mount | 1 each; alternatives require different matched mounts |
+| Default hotend | V6 front/back mount; common hotend bottom mount | 1 each; alternatives require different matched mounts |
 | Extruder | Sherpa Mini mount and C_ body parts, filament arm | 1 each; collet style must match kit |
 | Fans | back fan mounter, duct spacer, back fan spacers, selected EVA duct | 1, 1, 3, 1 |
 | DIN mounts | back DIN holders, bottom DIN holders | 4 and 2; controller adapters depend on hardware |
 | Filament sensor | matching Bear sensor housing and cover, arm/lever, cable cover | 1 each as appropriate |
-| Display | stock adapter arms (normal + mirrored), spacers | 1 each arm, 2 spacers |
+| Display | donor adapter arms (normal + mirrored), spacers | 1 each arm, 2 spacers |
 | Feet | M5 or M6 compatible foot mounts, optional TPU foot pads | 4 matched sets |
 | Service tools | bearing stack holder, belt-position jig, Z aligner, POM tool, calibration tool | 1 each |
-| Optional | panels, cable clips, spool holder, AUX fan, alternate display, motor supports | inspect selected assembly; defer until motion and wiring checked |
+| Default semi-enclosure | matching panel parts | fit after cold travel and wiring checks |
+| Optional | cable clips, spool holder, AUX fan, alternate display, motor supports | inspect selected assembly; defer until motion and wiring checked |
 
 <a id="prepare-parts-and-metalwork"></a>
 ## 3. Prepare parts and metalwork
 
-**Gate before cutting or drilling:** inspect the physical stock donor parts, compare their dimensions with the chosen main CAD and all three drawings, verify hole centers from controlled datum edges, and double-check whether a purchased frame kit has already been fabricated. A later CAD revision may differ from an older fabrication drawing. Never duplicate machining blindly.
+**Gate before cutting or drilling:** inspect the physical donor parts, compare their dimensions with the chosen main CAD and all three drawings, verify hole centers from controlled datum edges, and double-check whether a purchased frame kit has already been fabricated. A later CAD revision may differ from an older fabrication drawing. Never duplicate machining blindly.
 
 The [extrusion drawing](frame/frame-extrusion-drawing.pdf) specifies the profile type, end tapping and tool-access hole positions. For the drawn 2020 connections, the M5 tapped ends are nominally 15 mm deep and the tool-access holes are 5 mm. For 1515 members, the drawing specifies M3 tapped ends nominally 10 mm deep and 3 mm access holes. Confirm slot geometry, screw-head passage, tapped depth and actual thread engagement on a sample joint before machining the full set.
 
@@ -157,22 +159,22 @@ The original Prusa front plate and bed carrier require revision-specific modific
 
 *Figure 3. Donor metal parts are removed and separately prepared before final assembly.*
 
-The guide shafts and leadscrews must be shortened to fit the verified standard frame and Z mount geometry. The legacy assembly documentation and CAD describe nominal 260 mm Z lengths; validate them against the selected build and the motor's protruding lead-screw specification before making irreversible cuts. Do not cut the motor-end shaft, clamp across a precision bearing surface, or allow abrasive grit into a bearing, motor or electronics. Smooth and chamfer the new ends; test that the intended POM nut or bearing enters without damage. The two 370 mm X shafts and two 330 mm Y shafts remain the lengths shown in the standard main assembly.
+The guide shafts and leadscrews must be shortened to fit your assembled, measured frame and Z mount geometry. The [upstream README](../README.md#3-warning---read-this) describes required cutting but does not establish a universal cut dimension. Distinguish the complete guide-rod length from the integrated motor leadscrew protrusion measured from the motor mounting face; measure each against the actual CAD and assembled frame before making irreversible cuts. Machine only the free end of an integrated motor leadscrew, never near the motor; do not clamp across a precision bearing surface or let abrasive grit or heat reach bearings, motors, or electronics. Smooth and chamfer the new ends; test that the intended POM nut or bearing enters without damage. The two 370 mm X shafts and two 330 mm Y shafts remain the lengths shown in the standard main assembly.
 
 <a id="frame-assembly"></a>
 ## 4. Frame assembly: 13 illustrated stages
 
 The original frame uses end-face screws captured in extrusion slots. The beam slides over a screw head that is then tightened through the drilled tool-access hole. This is not equivalent to relying only on the external corner brackets. Reinforcement brackets supplement the blind joints.
 
-The following assembly order is reconstructed from the main CAD and is designed to minimize trapped slot nuts. Keep fasteners loose enough to align until the cage has been squared. An assistant or temporary blocks can support long or elevated members. Do not move the frame unsupported.
+This assembly order is reconstructed from the main CAD and has not been independently test-assembled. Before closing a slot, check the CAD for all nuts it must carry. Keep fasteners loose enough to align until the cage has been squared. An assistant or temporary blocks can support long or elevated members. Do not move the frame unsupported.
 
 ### F01. Trial fit the two base A rails and two full-width B crossmembers
 
 **Parts:** A 400 ×2; B 370 ×2; four M5×16 blind-joint screws.
 
-On the flat surface place B across the front and rear, with the two A rails between B. Pre-thread the screws into the end faces of the A rails just far enough that their heads slide into the B slots. Trial fit one connection and confirm the wrench can reach the screw through the designated B access hole. Then remove B again: the open A slots will be needed to slide on the inner G uprights.
+On the flat surface place B across the front and rear, with the two A rails between B. Pre-thread the screws into the end faces of the A rails just far enough that their heads slide into the B slots. Trial fit one connection and confirm the hex key can reach the screw through the designated B access hole. Then remove B again: the open A slots will be needed to slide on the inner G uprights.
 
-**Check:** the unadorned base perimeter is nominally 370 mm wide and 440 mm deep in the reference CAD; compare the same datum corners. The B ends are flush with the A outer edges. This is a trial fit, not final tightening.
+**Check:** the bare base perimeter is nominally 370 mm wide and 440 mm deep in the reference CAD; compare the same datum corners. The B ends are flush with the A outer edges. This is a trial fit, not final tightening.
 
 ![F01 base trial fit and screw-head access](assembly-guide/f01.png)
 
@@ -232,7 +234,7 @@ Preload the F and C slots for the front metal plate, Y rod supports, top crossme
 
 Use a helper or support blocks to hold the cage. Slide each B laterally so its top slot receives the outer-upright bottom screw heads and its inward-facing side slot receives the corresponding A end screw heads. Feed any trapped M5 slot nuts before centering B. The inner face of a screw head should seat correctly without forcing the profile open.
 
-Tighten each of the existing eight screws through its corresponding tool-access hole in B only after all four corners engage. Keep the frame adjustable for squaring.
+Snug each of the existing eight screws through its corresponding tool-access hole in B only after all four corners engage. Keep the frame adjustable for squaring.
 
 **Check:** four accessible tool holes in each B, flush outer joints, base exterior 370 × 440 mm in the reference geometry.
 
@@ -252,7 +254,7 @@ Preload front D for the front plate and under-rail brackets. Fit screw heads to 
 
 **Parts:** four compatible 2020 brackets; eight M5×10 fasteners, compatible washers and eight corresponding M5 slot nuts.
 
-Fit two brackets at each front corner in perpendicular planes: one joining F to front B and one joining F to side A. Seat the bracket flats on the extrusion, engage both nuts and tighten in alternating turns. Inspect access around the front plate mounting slots.
+Fit two brackets at each front corner in perpendicular planes: one joining F to front B and one joining F to side A. Seat the bracket flats on the extrusion, engage both nuts and snug the screws only; final tightening follows squaring in F11. Inspect access around the front plate mounting slots.
 
 **Check:** four bracket bodies, no proud screw head or interference with neighboring hardware.
 
@@ -262,7 +264,7 @@ Fit two brackets at each front corner in perpendicular planes: one joining F to 
 
 **Parts:** four 2020 brackets; eight compatible M5×10 sets.
 
-Place the rear flat brackets between the base A and rear B as CAD depicts; the two remaining upright brackets support the inner G rails against base A. Do not blindly mirror the front bracket arrangement to the rear.
+Place the rear flat brackets between the base A and rear B as CAD depicts; the two remaining upright brackets support the inner G rails against base A. Do not blindly mirror the front bracket arrangement to the rear. Engage both nuts and snug the screws only; final tightening follows squaring in F11.
 
 **Check:** eight total bottom brackets, the rear G locations have not changed, and the frame rests flat.
 
@@ -280,7 +282,7 @@ Install one bracket beneath E on each side, one at each inner G-to-D joint, and 
 
 ### F12. Mount the prepared original front plate
 
-**Parts:** the drilled metal plate; ten front mounting bolt positions in reference CAD, typically M5×12 with appropriate washers and matching independent slot nuts.
+**Parts:** the drilled metal plate; ten front mounting bolt positions in reference CAD, M5×12 in the inspected CAD and frame BOM with appropriate washers and matching independent slot nuts.
 
 Finish squaring the frame first because the plate may obstruct some access holes. Attach the plate with its original front orientation. Locate all ten mounting points; install their screws finger-tight before gradually tightening in diagonal passes. Verify the selected screw heads clear nearby parts and the bolt is not bottomed in its slot nut.
 
@@ -301,15 +303,15 @@ Support the assembled frame safely while turning it over; do not rest it on vuln
 <a id="z-system-and-moving-bed"></a>
 ## 5. Z system and moving bed
 
-The standard design alternates lead screws and guide rods around the bed. The front is the display side. Right rear and right front are the original-style Z motor positions; the third motor sits at left middle. The left front and rear rods use loose-side mounts, and the right-middle rod uses the preferred-side mount.
+The standard design alternates lead screws and guide rods around the bed. The front is the display side. Right rear and right front are the original-style Z motor positions; the third motor sits at left middle. The left front and rear rods use the loose-side mounts, and the right-middle rod uses the preferred-side mount. The upstream filename suffixes pref and loose identify distinct mount types; preserve the intended location and fit.
 
 ![Triple-Z arrangement](assembly-guide/z1.png)
 
-*Figure Z1. The Z, Z1 and Z2 labels illustrate an independent-triple-Z mapping; match actual controller and firmware mapping to measured motor positions.*
+*Figure Z1. RF, RR and LM identify right-front, right-rear and left-middle physical supports, not firmware motor names. Match the actual controller/firmware mapping to measured positions.*
 
 ### Z01. Assemble the four-member bed rectangle
 
-In the later main CAD use two H rails (240 mm) and two I rails (225 mm). Trial-fit the four corners on a flat surface. The reference CAD shows four M3×10 screws captured through the I access holes into the end faces of H. Insert the bed-attachment fastener nuts and support-block mounting nuts in the required slots before closing the rectangle. If a variant specifies extra corner brackets, use its drawing; recheck all moving clearances. Do not treat the historical quantity as revision-independent.
+This step follows the inspected CAD. If your drawing, BOM or kit includes a third H or 1515 brackets, stop and resolve the discrepancy; this step does not establish their positions. In the inspected main CAD use two H rails (240 mm) and two I rails (225 mm). Trial-fit the four corners on a flat surface. The reference CAD shows four M3×10 screws captured through the I access holes into the end faces of H. Insert the bed-attachment fastener nuts and support-block mounting nuts in the required slots before closing the rectangle. If a variant specifies extra corner brackets, resolve their positions with its drawing or maintainer; recheck all moving clearances. Do not treat the historical quantity as revision-independent.
 
 ![Bed rectangle and corner fasteners](assembly-guide/bed1.png)
 
@@ -317,7 +319,7 @@ In the later main CAD use two H rails (240 mm) and two I rails (225 mm). Trial-f
 
 ### Z02. Prepare six bed support pieces
 
-Install the heat-set inserts at documented depths. Use the POM-nut installation tool to seat matching lead nuts in their three mounts without distortion. Test actual nut lead against the screw; the historical BOM specifies lead 8 mm and a 22 mm standard flange diameter, but do not assume all purchased or reused screws match. Fit each LM8UU freely and support evenly; do not deform bearing sleeves with excessive set-screw pressure.
+Install the heat-set inserts at the depths modeled for the selected printed parts. Use the POM-nut installation tool to seat matching lead nuts in their three mounts without distortion. Test actual nut lead against the screw; the historical BOM specifies lead 8 mm and a 22 mm standard flange diameter, but do not assume all purchased or reused screws match. Fit each LM8UU freely and support evenly; do not deform bearing sleeves with excessive set-screw pressure.
 
 ![Bearing and POM-nut mount details](assembly-guide/bed2.png)
 
@@ -378,7 +380,7 @@ The two Y rods are on either side of the frame; the two vertically separated X r
 
 Use the author's bearing-stack jig and the exact CAD for the selected idler/carrier. In the F623RS double-stack configuration the bearing flanges guide the belt and the specified inter-bearing spacer sets track width; verify the belt face is supported without rub. Long/short spacers establish the independent belt levels. Match axle diameter, washers/spacers and fastener length; both bearings must turn freely after tightening. Avoid clamping outer races.
 
-If a toothed-idler configuration is selected, use the matching carrier pockets, axle and spacer geometry. Do not install a bearing stack in a toothed-idler pocket solely because diameter appears similar. Do not mix rear live idlers or front tensioners with stock fastener sequences without their corresponding parts.
+If a toothed-idler configuration is selected, use the matching carrier pockets, axle and spacer geometry. Do not install a bearing stack in a toothed-idler pocket solely because diameter appears similar. Do not mix rear live idlers or front tensioners with default fastener sequences without their corresponding parts.
 
 ### XY02. Prepare rear drive mounts
 
@@ -396,7 +398,7 @@ Fit both assemblies at intended rear positions along inner D without obstructing
 
 ### XY03. Prepare four Y guide-end mounts
 
-Fit inserts and matching caps. For the stock configuration, fit idler stacks and spacers at the specified upper/lower planes of each front/rear mount. The rear CAD depicts two stacked levels sharing an axle; verify actual diameter and shaft length. A front-tensioner variant replaces some front mount/cap parts; do not mix assemblies.
+Fit inserts and matching caps. For the default configuration, fit idler stacks and spacers at the specified upper/lower planes of each front/rear mount. The rear CAD depicts two stacked levels sharing an axle; verify actual diameter and shaft length. A front-tensioner variant replaces some front mount/cap parts; do not mix assemblies.
 
 ![Two-level rear idler mount](assembly-guide/xy5.png)
 
@@ -421,21 +423,21 @@ With shafts seated, move both Y carriers through intended travel. Compare parall
 **Mechanical gate:** neither motor is powered; no belt loaded. Both X and Y move freely. If drag occurs, loosen and realign the corresponding guide mounts, then retighten and check squareness.
 
 <a id="toolhead-and-filament-path"></a>
-## 7. Stock V6 toolhead and filament path
+## 7. Default V6-compatible toolhead and filament path
 
 This section uses the standard single V6-style geometry. Use matching parts from the [toolhead STL tree](../STLs/toolhead/). Alternate hotend and rail carriers have different mounts and tensioning. Assemble the carrier before closing inaccessible X-shaft connections.
 
 ### TH01. Carrier, bearings and belt holders
 
-Fit inserts in common carrier, caps and mounting pieces. Locate the two upper bearings and single lower bearing as modeled. Install caps with bolts suitable for the actual parts; lubricate and test rods according to bearing manufacturer's instructions. Fit both stock belt-holder/tensioner caps in matching pockets. Check adjustment access and keep both belts in their separate planes.
+Fit inserts in common carrier, caps and mounting pieces. Locate the two upper bearings and single lower bearing as modeled. Install caps with bolts suitable for the actual parts; lubricate and test rods according to bearing manufacturer's instructions. Fit both default belt-holder/tensioner caps in matching pockets. Check adjustment access and keep both belts in their separate planes.
 
-![Stock carrier, bearing caps and belt holders](assembly-guide/head-carrier.png)
+![Default carrier, bearing caps and belt holders](assembly-guide/head-carrier.png)
 
 **Check:** bearings seat without distortion; carrier slides freely. Holder teeth and fasteners engage and nothing projects into rod or belt paths.
 
 ### TH02. Mount V6-style hotend and probe
 
-Select the stock V6 front/back mount and common bottom mount. Mechanically assemble the heatsink and hotend to manufacturer instructions with an appropriate rated heater, thermistor, insulation and fan. Do not select a heater by its advertised power alone. The printed assembly and wiring must match actual components.
+Select the default V6 front/back mount and common bottom mount. Mechanically assemble the heatsink and hotend to manufacturer instructions with an appropriate rated heater, thermistor, insulation and fan. Do not select a heater by its advertised power alone. The printed assembly and wiring must match actual components.
 
 Fit the cold-end cooling fan and probe mount. Provisionally install the nozzle and probe to check relative position against a flat reference; the probe must trigger before the nozzle strikes the bed, according to the probe manufacturer's mechanical installation guidance. Trigger height, X/Y offset and Z offset need measurement on the assembled machine.
 
@@ -453,7 +455,7 @@ Choose mounting screws and gear combination carefully; do not assume all NEMA14 
 
 ### TH04. Cooling fan and duct
 
-Use the common back fan mount, spacers, duct spacer and matching EVA 2.3 duct. The standard CAD depicts the Straight variant. Select a different height or angle only after checking nozzle-to-duct spacing, fan output direction, probe clearance and full bed travel. Part cooling and heatsink cooling serve different functions; verify both actual voltage labels rather than assuming a single voltage.
+Use the common back fan mount, spacers, duct spacer and matching EVA 2.3 duct. The standard CAD depicts the Straight variant. Select a different height or angle only after checking nozzle-to-duct spacing, fan output direction, probe clearance and full bed travel. Part cooling and heatsink cooling serve different functions; verify both actual voltage labels rather than assuming a single voltage. A low-voltage donor fan must not be connected to a higher-voltage output; verify the port voltage and fan control method using the actual controller and fan documentation.
 
 ![Part cooling fan, duct and cable mount](assembly-guide/head-cooling.png)
 
@@ -464,18 +466,18 @@ Secure wiring to the toolhead cable mount. Anchor the moving bundle at the rear 
 Use the matching Bear-derived filament sensor housing/cover, lever and compatible original sensing components. Fit at the intended frame position, then route the PTFE tube to the extruder with smooth bends. Select the corresponding collet style and spool holder. Check the sensor mechanically; do not assume the electrical pinout.
 
 <a id="belts-and-mechanical-alignment"></a>
-## 8. Belts and alignment
+## 8. Belts and mechanical alignment
 
-CoreXY uses two independent belt loops running in separate aligned planes. Drive pulleys and passive idlers must align within their respective planes. The full assembly CAD shows pulley locations but the reviewed main model does not include a complete, independently validated belt path. Figure below is an **idler-location/plane reference, not a belt routing diagram**.
+In this design, two independent CoreXY belt loops run in separate stacked planes. Drive pulleys and passive idlers must align within their respective planes. The inspected main CAD models pulleys and idlers but no complete, independently validated belt path. Figure below is an **idler-location/plane reference, not a belt routing diagram**.
 
 ![Lower and upper belt pulley locations, top view](assembly-guide/belt-levels.png)
 
-Before cutting a belt, compare the selected configuration with [upstream photographs](img/) and the [main CAD](../src/MAIN-ASSEMBLY.step.zip). If complete loop routing, tooth engagement or holder attachment remains unclear, ask the project community and wait for a verified route. Do not run an invented crossing pattern.
+Before cutting a belt, compare the selected configuration with same-revision [upstream photographs](img/) and the [main CAD](../src/MAIN-ASSEMBLY.step.zip). If complete loop routing, tooth engagement or holder attachment remains unclear, ask the project community and wait for a verified route. Do not run an invented crossing pattern.
 
 1. Set the toolhead and both Y carriers to a supported neutral position. Check both belt planes using the belt-position jig.
 2. Inspect idlers for free rotation and pulley alignment. Adjust axial pulley position only unpowered, preserving shaft support.
 3. With a verified route, dry-route each belt without twisting, matching belt face to pulley/idler and keeping generous spare length until both holders engage. Use the holder's retention method.
-4. Gently take up slack evenly using stock or matching mod tensioners. Compare tension over matching spans rather than using an arbitrary fixed frequency or excessive force. Secure the drive pulley screws to appropriate shaft flats.
+4. Gently take up slack evenly using default or matching mod tensioners. Compare the loops over equal span lengths (for example, comparable vibration frequency); do not copy another printer’s target value or use excessive force. Secure the drive pulley screws to appropriate shaft flats.
 5. With motors unpowered, move the toolhead and gantry across intended travel. Both loops must remain on their planes without climbing flanges, catching screws/walls, crossing the other plane or rubbing wires. Recheck holders and frame squareness.
 6. Only after hardware commissioning, verify motion and use the chosen firmware's tuning tools. Another machine's resonance/speed figures do not establish safe limits for this one.
 
@@ -488,7 +490,7 @@ The standard reference provides DIN/display mounting pieces. No universal wiring
 
 ### E01. DIN rails and electronics mounting
 
-Reference rails: two 329 mm rear DIN rails and one 430 mm bottom rail, with matching printed mounts. Plan electronics, connector locations, fuses, airflow, wire routes, electrical clearances, protective covers and service access before fitting. Use rated standoffs, strain relief and verified compatible adapters. Never assume the sample PCB mount fits another board.
+The [historical BOM](BOM/readme-backup.md) lists two 329 mm DIN rails and one 430 mm DIN rail; the inspected CAD places these at the rear and bottom, with matching printed mounts. Plan electronics, connector locations, fuses, airflow, wire routes, electrical clearances, protective covers and service access before fitting. Use rated standoffs, strain relief and verified compatible adapters. Never assume the sample PCB mount fits another board.
 
 ![DIN rail mounting locations](assembly-guide/din.png)
 
@@ -498,7 +500,7 @@ Do not block moving bed or belt lanes with PSU, wiring or controller. Do not pow
 
 Mount the original display with the two adapter arms and spacers if retained. Use actual pinout documentation and cable mapping; never energize an uncertain ribbon cable. Alternate mini12864 display has its own housing, connection and firmware requirements.
 
-![Stock display and adapter geometry](assembly-guide/lcd.png)
+![Donor display and adapter geometry](assembly-guide/lcd.png)
 
 Back, bottom and axis-cover panels offer a cleaner build. Leave access open until wiring and movement checked. No panel may obstruct cooling or emergency access. See [panel STLs](../STLs/panels/).
 
@@ -549,9 +551,13 @@ These are **prerequisites and pass criteria**, not a universal set of commands, 
 - [ ] Board-specific firmware configuration reviewed; pin/resource conflicts resolved.
 - [ ] Heaters remain disconnected until electrical/sensor review and cold commissioning pass. Do not use a heater to identify an unknown sensor.
 
+Never connect or disconnect motor, heater, fan, probe or display cables with the controller powered.
+
 ### Gate C: controller and cold checks
 
 With heaters disconnected and hardware inspected, a competent builder follows the controller's documented cold commissioning procedure. Check communication, realistic sensor readings, state transitions and driver availability. Stop on unexpected activity, resets or errors.
+
+Defer all heater checks in Klipper’s configuration checks to Gate E.
 
 Klipper references: [Configuration checks](https://www.klipper3d.org/Config_checks.html), [Configuration Reference](https://www.klipper3d.org/Config_Reference.html), [TMC drivers](https://www.klipper3d.org/TMC_Drivers.html) and [G-code commands](https://www.klipper3d.org/G-Codes.html). In particular, homing overrides may turn an apparently single-axis request into multi-axis movement. Review the entire macro and actual travel, never casually execute another builder's G-code.
 
@@ -567,16 +573,16 @@ Only after Gate C inspect movement configuration for actual controller/mechanism
 - [ ] Motor direction and motion units verified at conservative settings with clearance.
 - [ ] Probe trigger and endstop behavior independently verified before homing.
 - [ ] Homing order and safe probe location checked; untested overrides not used.
-- [ ] Each axis range/margin physically measured; Z motor order/support coordinates verified.
+- [ ] Each axis range/margin physically measured; Z motor order/support coordinates verified. Before powered Z movement, level the supported bed approximately with power removed according to the chosen mechanism’s documentation.
 - [ ] No collision, belt rub, cable snag, slip or unexpected stall. No high-speed motion/acceleration until validated.
 
 Sensorless homing requires the selected driver/firmware documentation and mechanically verified endpoints. It is not universal across drivers, currents, or belt arrangements.
 
 ### Gate E: supervised thermal verification and calibration
 
-Do not proceed until installed sensor identity, heating system, switching output, cold-end cooling and actual ratings are independently confirmed. Any initial heating verification must follow manufacturer/firmware instructions under supervision. Keep emergency disconnect accessible; stop on unintended output, implausible readings, lost feedback or excessive heat. Do not heat further to diagnose an unknown sensor; seek qualified assistance.
+Do not proceed until Gates A–D pass, installed sensor identity, heating system, switching output, cold-end cooling and ratings are independently confirmed, and the manufacturer’s thermal safety and heater-verification safeguards are enabled and verified. Any heater reconnection is performed with power disconnected by a qualified person. Any initial heating verification must follow manufacturer/firmware instructions under supervision. Keep emergency disconnect accessible; stop on unintended output, implausible readings, lost feedback or excessive heat. Do not heat further to diagnose an unknown sensor; seek qualified assistance.
 
-Perform PID, probe Z offset, tram/mesh, extrusion calibration and tuning only after relevant prerequisites met. Values are not portable across builds. The original MK52-style bed has magnets that can influence probe readings. Preserve the upstream proven fixed mesh scheme for matching geometry and reevaluate safe probe positions if probe changes; do not substitute an unverified adaptive region. Independent three-Z adjustment requires actual motor positions and measured probe offset. Keep safeguards enabled.
+After independent heater verification and all applicable physical checks have passed, follow the selected manufacturer/firmware procedures for PID, probe Z offset, tram/mesh, extrusion calibration and tuning. If a V6 was disassembled, follow the hotend manufacturer’s assembly and nozzle-tightening procedure before extrusion. Values are not portable across builds. The original MK52-style bed has magnets that can influence probe readings. If the upstream sample configuration fixes probe points for the same bed/probe geometry, retain them only after confirming their suitability; reassess safe positions if the probe or its offset changes; do not substitute an unverified adaptive region. Independent three-Z adjustment requires actual motor positions and measured probe offset. Keep safeguards enabled.
 
 ### Gate F: first supervised print
 
@@ -589,23 +595,27 @@ Select a small single-layer patch, then low-speed dimensional test, using measur
 - [ ] Document actual measured settings, tested limits and issues before routine operation.
 
 <a id="optional-modifications"></a>
-## 11. Optional modifications (not required for stock)
+## 11. Optional modifications (not required for the default build)
 
 Choose a complete documented variant before ordering its parts. Optional mods may change mounts, belt geometry, travel limits, insulation or electronics. These summaries are not substitute instructions.
 
 | Modification | What changes | Required verification |
 |---|---|---|
-| [Front belt tensioners](../Mods/Front%20belt%20tensioners/) | Replaces stock front arrangement with guide-pin tensioner; match 8/10 mm version. | Author reports possible 5 mm Y-travel change with stock 8 mm rods. Measure actual clearance and safe homing before changing travel. No universal endstop value. |
+| [Dragon face](../STLs/toolhead/hotend-mount/dragon/) / [Volcano-style mount](../STLs/toolhead/hotend-mount/voron-style-volcano/) | Alternative hotend mounting parts. | Match heater, sensor, fan, duct, nozzle clearance and mount geometry; these are not drop-in electrical equivalents. |
+| [Alternate toothed idlers](../STLs/XY-axis/) | 16- or 20-tooth pockets/variants listed in the STL tree. | Match bearing/axle, tooth engagement, clearance and pulley planes; no universal stack count. |
+| [AUX cooling fan](../STLs/Other/aux-fan/) / [mini12864 display](../STLs/Other/retro-mini12864-lcd/) | Optional cooling or display hardware. | Check mounting clearance, board pin mapping, voltage and connector order; no assumed electrical compatibility. |
+| Donor controller or alternative controller | Driver count and board setup may change. | Independently driven triple Z requires one driver per Z motor in addition to XY and extruder; a four-driver board without expansion cannot provide independent triple Z. |
+| [Front belt tensioners](../Mods/Front%20belt%20tensioners/) | Replaces default front arrangement with guide-pin tensioner; match the 8 mm or 10 mm smooth-guide-rod diameter specified by the selected variant. | Author reports possible 5 mm Y-travel change with default 8 mm rods. Measure actual clearance and safe homing before changing travel. No universal endstop value. |
 | [Bambulab hotend support](../Mods/Bambulab%20hotend%20support/) | Alternate carrier, front tensioners, hotend mount/insulation. | Confirm exact supported heater/nozzle, sensor curve, output/load rating, fan voltage and specified insulator; mod states ABS/ASA unsuitable for insulator. No heating before checks. |
 | [MGN9H X carrier](../Mods/MGN9H%20X%20carrier/) / [axis upgrade](../Mods/MGN9H%20X-axis%20%28Only%20the%20axis%20upgrade%29/) | Rail and matching carrier. | Match guide dimensions and carrier; verify offset and belt planes, not default shaft lengths blindly. |
 | [Rear live idlers](../Mods/Rear%20Live%20idlers/) | Alternate pulley/support geometry. | Verify both tracks, axle support, placement and fasteners against mod CAD. |
 | [Tradrack MMU support](../Mods/tradrack_mmu_support/) | Multi-material feed components. | Separate integration: verify path, sensor/control and spool clearance after base machine works. |
 | [ProosaXY Mini](../Mods/ProosaXY%20Mini/) | Different frame/dimensions/electronics. | Use Mini assembly docs; never use full-size cut lengths or limits. |
 
-The upstream README identifies stock triple Z, single V6 and semi-enclosure as the default, with developmental features noted separately. WIP or TESTING features are not assumed fully validated.
+The upstream README identifies triple Z, single V6 and semi-enclosure as the default, with developmental features noted separately. WIP or TESTING features are not assumed fully validated.
 
 <a id="troubleshooting-and-review"></a>
-## 12. Troubleshooting and contribution notes
+## 12. Troubleshooting, review items and sources
 
 | Symptom | Verification focus |
 |---|---|
@@ -622,11 +632,11 @@ The upstream README identifies stock triple Z, single V6 and semi-enclosure as t
 
 | Evidence / question | Current treatment |
 |---|---|
-| H 240 mm quantity | Later main/bed CAD uses two, 2023 drawing/legacy frame BOM three. Maintainer confirmation requested; revision-specific. |
-| 1515 brackets | Legacy frame BOM lists six, some separate lists four. None appear in later modeled four-member bed rectangle. Confirm actual selected joint design. |
+| H 240 mm quantity | Inspected main/bed CAD models two, 2023 drawing and frame BOM explicitly list three. Where was the third H attached? Maintainer confirmation requested; revision-specific. |
+| 1515 brackets | The frame BOM lists six; none appear in the inspected modeled four-member rectangle. Confirm actual selected joint design, including whether the third H was attached using these brackets. |
 | 2020 brackets | Fourteen modeled in standard CAD; stages F09–F11 show positions. |
-| F623RS count | 18 double-stack arrangement needs 36; older and alternate idler lists differ. Count selected CAD. |
-| Shortened rod/lead-screw lengths | Nominal 260 mm standard reference must be verified with actual motor/mount/frame before irreversible machining. |
+| F623RS count | Historical BOM lists 30; do not infer an updated total from partial stack counts. Count each position in the selected CAD. |
+| Shortened rod/lead-screw lengths | No universal dimension established in the linked upstream README. Verify actual rod length and leadscrew protrusion separately before irreversible machining. |
 | Complete belt path | Idler-level figure is not routing. Require verified variant-specific path/photos. |
 | Fasteners | BOM says quantities generated from CAD; some labeled lengths and variants differ. Measure thread engagement and actual stack. |
 | Alternate controller mounts/cables | Board-, PSU- and enclosure-dependent; follow actual manufacturer documents. |
@@ -650,11 +660,11 @@ Photographs, motor maps, exact component part numbers and measurements make usef
 
 ### Sources and attribution
 
-Primary sources: [SnakeOilXY/ProosaXY](https://github.com/SnakeOilXY/ProosaXY), [README](../README.md), [BOM entry point](BOM/readme.md), [frame BOM](BOM/bom-frame.md), [historical BOM](BOM/readme-backup.md), [fabrication drawings](frame/), [main CAD STEP archive](../src/MAIN-ASSEMBLY.step.zip), [FreeCAD main assembly](../src/freecad/component-assembly/MAIN.FCStd), [bed assembly](../src/freecad/component-assembly/bed-assembly.FCStd), [STL printing notes](../STLs/readme.md), [calibration tool](snakeoil_test_tool.md), [drill jig](../STLs/tools/drill%20jig/readme.md), [Mini documentation](../Mods/ProosaXY%20Mini/doc/) and [stock sample configuration](../fw/klipper/sample_skr_pro/).
+Primary sources: [SnakeOilXY/ProosaXY](https://github.com/SnakeOilXY/ProosaXY), [README](../README.md), [BOM entry point](BOM/readme.md), [frame BOM](BOM/bom-frame.md), [historical BOM](BOM/readme-backup.md), [fabrication drawings](frame/), [main CAD STEP archive](../src/MAIN-ASSEMBLY.step.zip), [FreeCAD main assembly](../src/freecad/component-assembly/MAIN.FCStd), [bed assembly](../src/freecad/component-assembly/bed-assembly.FCStd), [STL printing notes](../STLs/readme.md), [calibration tool](snakeoil_test_tool.md), [drill jig](../STLs/tools/drill%20jig/readme.md), [Mini documentation](../Mods/ProosaXY%20Mini/doc/) and [upstream SKR Pro example configuration](../fw/klipper/sample_skr_pro/).
 
-Illustrations are explanatory, color-highlighted CAD renders with English labels and deliberate exploded offsets, drawn from the upstream geometry. They are not fabrication drawings or new hardware designs. The original source geometry remains in the repository. Revision evidence: MAIN.FCStd metadata modified 2025-02-01; bed-assembly.FCStd metadata modified 2024-02-08; extrusion PDF title block dated 2023-06-03. These dates identify inspected source material, not a particular release tag. See [asset provenance](assembly-guide/PROVENANCE.md).
+Illustrations are explanatory, color-highlighted CAD renders with English labels and deliberate exploded offsets, drawn from the upstream geometry. They are not fabrication drawings or new hardware designs. The original source geometry remains in the repository. Revision evidence (local inspected archive; exact upstream commit not established): MAIN.FCStd metadata modified 2025-02-01; bed-assembly.FCStd metadata modified 2024-02-08; extrusion PDF title block dated 2023-06-03. These dates identify inspected source material, not a particular release tag. See [asset provenance](assembly-guide/PROVENANCE.md).
 
-ProosaXY design, documentation and software are released under GNU GPL v3 as stated in the upstream [license notice](../README.md#5-copyright-notice) and [LICENSE](../LICENSE). This proposed guide and its explanatory diagram annotations are offered under the same license, with original source references. Respect separate third-party contributions credited upstream: Sherpa Mini by Annex Engineering under its [ANNEX Engineering License](https://github.com/Annex-Engineering/ANNEX-Engineering-License-Agreement/blob/main/LICENSE.md); EVA by EVA-3D under GPL v3; BearExxa by Grégoire Saunier under GPL v3; Voron-derived DIN mounting design under GPL v3; original Prusa MK3 hardware by Prusa Research under GPL v2. Their original licenses, notices and source references continue to apply; this guide does not relicense third-party designs.
+ProosaXY design, documentation and software are released under GNU GPL v3 as stated in the upstream [license notice](../README.md#5-copyright-notice) and [LICENSE](../LICENSE). This proposed guide and its explanatory diagram annotations are offered under the same license, with original source references. Respect separate third-party contributions and license statements as attributed by the upstream README: Sherpa Mini by Annex Engineering under its [ANNEX Engineering License](https://github.com/Annex-Engineering/ANNEX-Engineering-License-Agreement/blob/main/LICENSE.md); EVA by EVA-3D under GPL v3; BearExxa by Grégoire Saunier under GPL v3; Voron-derived DIN mounting design under GPL v3; modified Prusa MK3 design/source contributions under GPL v2, as attributed by upstream (not a blanket license claim for donor hardware). Their original licenses, notices and source references continue to apply; this guide does not relicense third-party designs.
 
 **Community review status:** documentation draft, CAD-based observations and explicit open questions. No claim of complete physical assembly, electrical verification, print results or maintainer endorsement. Please review before merging.
 
